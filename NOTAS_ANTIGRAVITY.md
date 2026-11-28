@@ -93,3 +93,19 @@
   - sitio-para-subir.zip (9.3 MB, archivos listos para hosting cPanel/Hostinger)
   - Pagina web.zip (8.4 MB, respaldo completo del código fuente)
 - Observaciones: Verificación visual completada con captura de pantalla y 0 errores.
+
+## Validación completada - Preguntas frecuentes antes del footer
+- Fecha: 2026-11-28
+- Resultado: Aprobado (score 10/10)
+- Resumen: Se reorganizó la posición de la sección 'Preguntas frecuentes' en todas las secciones y plantillas del sitio web para que quede ubicada de forma estricta y consistente inmediatamente antes del footer (o pre-footer CTA).
+- Cambios realizados:
+  1. En Inicio (/): se trasladó 'Preguntas frecuentes' después de Cobertura y Contacto, quedando como el bloque final antes del footer.
+  2. En Servicios (/servicios/:slug/ - 29 páginas): se reordenó para que las preguntas frecuentes cierren el contenido del artículo tras las fuentes, antes del CTA pre-footer y footer.
+  3. En Guías y Blog (/blog/:slug/ - 22 artículos): 'Preguntas frecuentes' cierra el contenido tras fuentes y recomendaciones de profundización.
+  4. En Páginas Legales: se habilitaron preguntas frecuentes específicas para Términos de uso, Tratamiento de datos y Cookies, ubicándolas antes del footer.
+  5. En Landings (/lp/): se incluyó bloque de preguntas frecuentes antes del pie de página.
+- Archivos y sincronización:
+  - Commit 9c18fec subido a GitHub (rama main).
+  - ZIPs regenerados: sitio-para-subir.zip (9.3 MB) y Pagina web.zip (8.4 MB).
+  - 83 páginas compiladas, 0 enlaces rotos, 0 errores SEO.
+  - Verificación visual aprobada con 3 capturas de pantalla en Chrome.

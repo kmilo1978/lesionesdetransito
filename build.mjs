@@ -351,7 +351,7 @@ function footer() {
     <div class="flex flex-col sm:flex-row sm:flex-wrap sm:justify-between gap-3"><p>© ${new Date().getFullYear()} ${esc(SITE.legalName || SITE.name)}. Todos los derechos reservados.</p><ul class="flex flex-wrap gap-x-5 gap-y-2">${LEGAL_LINKS.map(([t, u]) => `<li><a class="hover:text-gold-500" href="${u}">${t}</a></li>`).join('')}</ul></div>
   </div>
 </footer>
-<a href="${hasWA ? waLink() : telLink}" data-track="${hasWA ? 'whatsapp' : 'call'}" data-loc="flotante" ${hasWA ? 'target="_blank" rel="noopener"' : ''} class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-4 py-3 rounded-full shadow-lg" aria-label="${hasWA ? 'Contactar por WhatsApp' : 'Llamar ahora'}">${ic(hasWA ? 'chat' : 'phone', 'w-6 h-6')}<span class="hidden sm:inline">${hasWA ? 'WhatsApp' : 'Llamar'}</span></a>`;
+<a href="${hasWA ? waLink() : telLink}" data-track="${hasWA ? 'whatsapp' : 'call'}" data-loc="flotante" ${hasWA ? 'target="_blank" rel="noopener"' : ''} class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full flex items-center justify-center bg-gold-500 hover:bg-gold-600 text-navy-900 shadow-xl transition-all hover:scale-110 focus:outline-hidden focus:ring-4 focus:ring-gold-500/40" aria-label="${hasWA ? 'Contactar por WhatsApp' : 'Llamar ahora'}">${ic(hasWA ? 'chat' : 'phone', 'w-7 h-7')}</a>`;
 }
 
 function searchModalHtml() {
@@ -944,28 +944,6 @@ ${SITE.testimonials.length ? `<section class="py-16 bg-slate-50" id="casos">
   </div>
 </section>
 
-<section class="py-20 bg-slate-50" id="cobertura">
-  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
-    <div><p class="text-gold-700 text-xs font-semibold uppercase tracking-[0.2em]">Cobertura</p><h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight mt-2">Medellín, el Valle de Aburrá y el Oriente</h2>
-      <p class="mt-4 leading-relaxed">Orientamos a víctimas de accidentes en Medellín, en los municipios del área metropolitana y en el Oriente antioqueño. El SOAT es nacional; lo que cambia es la autoridad de tránsito y la administración de la vía.</p>
-      ${Object.entries(REGIONES).map(([k, R]) => `<p class="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">${R.label}</p><div class="mt-2 flex flex-wrap gap-2">${MUNICIPIOS.filter((m) => regionOf(m) === k).map((m) => `<a href="${muniUrl(m)}" class="inline-flex items-center gap-1 bg-white border border-slate-200 hover:border-gold-500 rounded-full px-4 py-2 text-sm text-navy-900">${esc(m.name)}</a>`).join('')}</div>`).join('')}
-      <p class="mt-5"><a href="/area-metropolitana/" class="font-semibold text-navy-900 hover:text-gold-700 inline-flex items-center gap-2">Ver toda la cobertura ${ic('arrow')}</a></p></div>
-    <div class="bg-navy-900 text-white rounded-2xl p-8"><span class="text-gold-500">${ic('calc', 'w-8 h-8')}</span><h2 class="mt-4 text-2xl font-semibold tracking-tight">Calculadora orientativa de indemnización</h2><p class="mt-3 text-slate-300 leading-relaxed">Estima el impacto económico de tu incapacidad médica, lucro cesante y secuelas permanentes según tus ingresos demostrables y la normativa colombiana.</p><a href="/calculadora-indemnizacion/" class="mt-6 inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-6 py-3 rounded-lg">Usar la calculadora ${ic('arrow')}</a></div>
-  </div>
-</section>
-
-<section class="py-20 bg-white" id="contacto-home">
-  <div class="max-w-5xl mx-auto px-6 text-center">
-    <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight">Contacto</h2>
-    <div class="mt-8 grid sm:grid-cols-3 gap-6 text-left">
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('chat', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">WhatsApp</p><p class="text-sm mt-1">${hasWA ? esc(SITE.whatsapp) : 'Número por confirmar'}</p></div>
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('phone', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Teléfono</p><p class="text-sm mt-1">${hasPhone ? esc(SITE.phone) : 'Número por confirmar'}</p></div>
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('pin', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Ubicación</p><p class="text-sm mt-1">${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia (dirección por confirmar)'}</p></div>
-    </div>
-    <p class="mt-6"><a href="/contacto/" class="font-semibold text-navy-900 hover:text-gold-700">Ir a la página de contacto</a></p>
-  </div>
-</section>
-
 <section class="py-20 bg-slate-50" id="faq-home">
   <div class="max-w-3xl mx-auto px-6">
     <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight text-center">Preguntas frecuentes</h2>
@@ -1295,7 +1273,7 @@ function blog() {
   ${a.sections.map(([t, bl], i) => `<section id="s${i + 1}" class="scroll-mt-28" aria-labelledby="h-s${i + 1}"><h2 id="h-s${i + 1}" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">${esc(t)}</h2>${renderBlocks(bl)}</section>`).join('')}
   <section id="glosario" class="scroll-mt-28" aria-labelledby="h-glosario"><h2 id="h-glosario" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Definiciones clave</h2>${glossHtml(a.glos)}</section>
   <section id="fuentes" class="scroll-mt-28" aria-labelledby="h-fuentes"><h2 id="h-fuentes" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Fuentes y normas de referencia</h2>${sourcesHtml(a.fuentes)}</section>
-  <section class="bg-white border border-slate-200 rounded-2xl p-6"><p class="font-semibold text-navy-900">Para profundizar</p><ul class="mt-2 space-y-1 text-sm"><li><a class="underline text-navy-900 font-medium" href="${target[0]}">${esc(target[1])}</a></li>${a.slug === 'aseguradora-objeta-como-responder' ? '<li><a class="underline text-navy-900 font-medium" href="/recursos/modelo-derecho-de-peticion/">Modelo de derecho de petición</a></li>' : ''}${(a.related || []).filter((r) => SERVICES[r] && svcUrl(r) !== target[0]).map((r) => `<li><a class="underline text-navy-900 font-medium" href="${svcUrl(r)}">${esc(SERVICES[r].short)}</a></li>`).join('')}</ul></section>
+  <section class="bg-white border border-slate-200 rounded-2xl p-6"><p class="font-semibold text-navy-900">Para profundizar</p><ul class="mt-2 space-y-1 text-sm"><li><a class="underline text-navy-900 font-medium" href="${target[0]}">${esc(target[1])}</a></li>${a.slug === 'aseguradora-objeta-como-responder' ? '<li><a class="underline text-navy-900 font-medium" href="/recursos/modelo-derecho-de-peticion/">Modelo de derecho de petición</a></li>' : ''}${a.slug === 'como-se-calcula-indemnizacion' ? '<li><a class="underline text-navy-900 font-medium" href="/calculadora-indemnizacion/">Calculadora orientativa de indemnización</a></li>' : ''}${(a.related || []).filter((r) => SERVICES[r] && svcUrl(r) !== target[0]).map((r) => `<li><a class="underline text-navy-900 font-medium" href="${svcUrl(r)}">${esc(SERVICES[r].short)}</a></li>`).join('')}</ul></section>
   <section id="faq" class="scroll-mt-28" aria-labelledby="h-faq"><h2 id="h-faq" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Preguntas frecuentes</h2>${faqHtml(faqs)}</section>
   <p class="text-xs text-slate-500">Contenido informativo, no constituye asesoría jurídica ni garantiza resultados.</p>
 </article>
