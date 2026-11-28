@@ -73,24 +73,24 @@ const btnCall = (label = hasPhone ? esc(SITE.phone) : 'Llamar', cls = '', loc = 
 // ---------- Navegación ----------
 const svcUrl = (s) => `/servicios/${s}/`;
 const NAV = [
-  { label: 'Quiénes somos', href: '/nosotros/' },
   {
     label: 'Servicios',
     href: '/servicios/',
     megaServices: true,
   },
   { label: 'Calculadora', href: '/calculadora-indemnizacion/' },
-  { label: 'Guías', href: '/blog/' },
   {
     label: 'Más',
-    href: '/honorarios-cuota-litis/',
+    href: '/blog/',
     items: [
+      { label: 'Guías jurídicas', href: '/blog/', desc: 'Qué hacer, qué reclamar y qué evitar' },
       { label: 'Honorarios y cuota litis', href: '/honorarios-cuota-litis/', desc: 'Modelo cuota litis sin anticipos' },
       { label: 'Cobertura territorial', href: '/area-metropolitana/', desc: 'Valle de Aburrá y Oriente antioqueño' },
       { label: 'Ayúdanos a llegar a más personas', href: '/ayudanos-a-llegar-a-mas-personas/', desc: 'Recomienda orientación legal a lesionados' },
       { label: 'Glosario legal', href: '/glosario/', desc: 'Términos de tránsito explicados fácil' },
     ],
   },
+  { label: 'Quiénes somos', href: '/nosotros/' },
   { label: 'Contacto', href: '/contacto/' },
 ];
 const hub = (id) => HUBS.find((h) => h.id === id);
@@ -159,7 +159,7 @@ function deskServicesMega() {
 
   return `<div class="relative group">
     <a href="/servicios/" class="px-2.5 2xl:px-3.5 py-2 text-[14px] 2xl:text-[15px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">Servicios ${ic('down', 'w-4 h-4')}</a>
-    <div class="absolute -left-28 xl:-left-44 2xl:-left-52 top-full hidden group-hover:block group-focus-within:block pt-2 w-[900px] xl:w-[1020px] 2xl:w-[1120px] z-50">
+    <div class="absolute -left-12 xl:-left-20 2xl:-left-24 top-full hidden group-hover:block group-focus-within:block pt-2 w-[900px] xl:w-[1020px] 2xl:w-[1120px] z-50">
       <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 text-slate-800">
         <div class="grid grid-cols-4 gap-6">
           ${MENU_CATEGORIES.map((cat, idx) => `
