@@ -19,7 +19,7 @@ Navegación principal: Inicio | Accidentes y lesiones | SOAT y aseguradoras | Re
     - `/abogado-accidentes-transito-rionegro/` — Abogado de accidentes de tránsito en Rionegro 
     - `/abogado-accidentes-transito-sabaneta/` — Abogado de accidentes de tránsito en Sabaneta 
   - `/area-metropolitana/` — Abogado de accidentes de tránsito en el Valle de Aburrá y el Oriente 
-  - `/ayudanos-a-llegar-a-mas-personas/` — Ayúdanos a llegar a más personas 
+  - `/ayudanos-a-llegar-a-mas-personas/` — Trabaja con nosotros o recomiéndanos 
   - `/blog/` — Guías para víctimas de accidentes de tránsito 
     - `/blog/accidente-transito-colombia-que-hacer-a-quien-reclamar/` — Accidente de tránsito en Colombia: qué hacer, a quién reclamar y qué se puede indemnizar 
     - `/blog/aseguradora-objeta-como-responder/` — La aseguradora objetó mi siniestro: cómo responder y qué opciones tienes 

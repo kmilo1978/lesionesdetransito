@@ -86,7 +86,7 @@ const NAV = [
       { label: 'Guías jurídicas', href: '/blog/', desc: 'Qué hacer, qué reclamar y qué evitar' },
       { label: 'Honorarios y cuota litis', href: '/honorarios-cuota-litis/', desc: 'Modelo cuota litis sin anticipos' },
       { label: 'Cobertura territorial', href: '/area-metropolitana/', desc: 'Valle de Aburrá y Oriente antioqueño' },
-      { label: 'Ayúdanos a llegar a más personas', href: '/ayudanos-a-llegar-a-mas-personas/', desc: 'Recomienda orientación legal a lesionados' },
+      { label: 'Trabaja con nosotros o recomiéndanos', href: '/ayudanos-a-llegar-a-mas-personas/', desc: 'Alianzas y recomendaciones de lesionados' },
       { label: 'Glosario legal', href: '/glosario/', desc: 'Términos de tránsito explicados fácil' },
     ],
   },
@@ -331,7 +331,7 @@ function footer() {
       <p class="mt-4 text-sm leading-relaxed">Orientación jurídica para víctimas de accidentes de tránsito en Medellín, el Valle de Aburrá y el Oriente antioqueño.</p>
       <div class="mt-6">
         <a href="/ayudanos-a-llegar-a-mas-personas/" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors shadow-xs group">
-          <span>Ayúdanos a llegar a más personas</span>
+          <span>Trabaja con nosotros o recomiéndanos</span>
           <span class="group-hover:translate-x-0.5 transition-transform">${ic('arrow', 'w-4 h-4')}</span>
         </a>
       </div>
@@ -1066,7 +1066,7 @@ function otherPages() {
     inner: `<section>${h2('Nuestro enfoque')}${prose(['Creemos que una persona lesionada debe entender su situación jurídica sin tecnicismos, conocer sus opciones y decidir sin presiones.', 'Nos concentramos en accidentes de tránsito en Medellín, el Valle de Aburrá y el Oriente antioqueño: SOAT, aseguradoras, responsabilidad civil y perjuicios derivados de lesiones.'])}</section>
     <section>${h2('Qué hacemos y qué no hacemos')}<div class="grid md:grid-cols-2 gap-6"><div><h3 class="font-semibold text-navy-900 mb-3">Lo que sí hacemos</h3>${bullets(['Orientar a víctimas de accidentes de tránsito y a sus familias.', 'Explicar el SOAT, las aseguradoras y la responsabilidad civil en lenguaje claro.', 'Revisar documentos y definir una ruta jurídica.', 'Acompañar la reclamación o el proceso, según el caso.'])}</div><div><h3 class="font-semibold text-navy-900 mb-3">Lo que no hacemos</h3>${bullets(['Prometer resultados o montos de indemnización.', 'Presionar para firmar contratos o acuerdos.', 'Publicar testimonios o casos sin autorización.', 'Dar diagnósticos médicos.'], 'shield')}</div></div></section>
     <section>${h2('Cómo trabajamos')}${prose(['Trabajamos con cuatro principios: claridad, para que entiendas tu situación sin tecnicismos; prudencia, para no prometer lo que no podemos garantizar; transparencia, con honorarios y condiciones por escrito; y respeto por el momento difícil que atraviesa quien ha sufrido un accidente.', 'Toda la información de este sitio es orientativa y se apoya en fuentes oficiales; antes de actuar en tu caso concreto se requiere una revisión individual.'])}</section>
-    <section>${h2('Cómo atendemos')}${bullets([`Atención telefónica al ${SITE.phone}.`, `Oficina en ${SITE.address}.`, 'Disponibilidad 24/7: si no te contestamos de inmediato, deja tu mensaje y te respondemos.', 'Consulta inicial sin costo.', 'Orientación a víctimas en Medellín, en los municipios del Valle de Aburrá y en el Oriente antioqueño (Rionegro, La Ceja, El Retiro y El Carmen de Viboral).'])}<p class="mt-4">Consulta <a class="underline text-navy-900 font-medium" href="/area-metropolitana/">nuestra cobertura en el área metropolitana</a>, conoce cómo <a class="underline text-navy-900 font-medium" href="/ayudanos-a-llegar-a-mas-personas/">ayudarnos a llegar a más personas lesionadas</a> o escríbenos desde la <a class="underline text-navy-900 font-medium" href="/contacto/">página de contacto</a>.</p></section>
+    <section>${h2('Cómo atendemos')}${bullets([`Atención telefónica al ${SITE.phone}.`, `Oficina en ${SITE.address}.`, 'Disponibilidad 24/7: si no te contestamos de inmediato, deja tu mensaje y te respondemos.', 'Consulta inicial sin costo.', 'Orientación a víctimas en Medellín, en los municipios del Valle de Aburrá y en el Oriente antioqueño (Rionegro, La Ceja, El Retiro y El Carmen de Viboral).'])}<p class="mt-4">Consulta <a class="underline text-navy-900 font-medium" href="/area-metropolitana/">nuestra cobertura en el área metropolitana</a>, conoce cómo <a class="underline text-navy-900 font-medium" href="/ayudanos-a-llegar-a-mas-personas/">trabajar con nosotros o recomendarnos</a> o escríbenos desde la <a class="underline text-navy-900 font-medium" href="/contacto/">página de contacto</a>.</p></section>
     <section>${h2('Qué esperar de tu primera consulta')}<div class="mt-2">${recibeHtml()}</div></section>
     <section>${h2('Nuestro compromiso con la información')}${prose(['Los contenidos de este sitio son informativos: explican conceptos, coberturas y rutas de reclamación para que puedas tomar decisiones con mejor criterio. No sustituyen una asesoría individual, que requiere revisar tus documentos y los hechos de tu caso.', 'Citamos fuentes oficiales (ADRES, Superintendencia Financiera, Medicina Legal, RUNT y normas publicadas) y te recomendamos verificar siempre la vigencia de topes, trámites y plazos antes de actuar. Cada página muestra su fecha de publicación y de última actualización.'])}${bullets(['No publicamos cifras de indemnización como si fueran garantías.', 'Indicamos cuándo un dato depende de la revisión de un abogado.', 'Corregimos y actualizamos el contenido cuando cambian las normas o los trámites.'])}</section>
     ${TEAM.length ? teamHtml() + pending('tarjeta profesional, formación y una breve biografía de cada integrante del equipo, y fotos originales en mejor resolución.') : `<section>${h2('Equipo')}${trustBlock('Equipo')}</section>`}
@@ -1082,7 +1082,7 @@ function otherPages() {
     <section><h2 class="text-2xl font-semibold text-navy-900 mb-4">¿Qué recibes en tu primera consulta?</h2>${recibeHtml()}</section>
     <div class="bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">
       <p class="font-semibold text-navy-900 text-base mb-1">¿Quieres proponer una alianza o recomendar a una persona lesionada?</p>
-      <p>Conoce nuestra iniciativa social y comunitaria: <a class="underline text-navy-900 font-medium hover:text-gold-700" href="/ayudanos-a-llegar-a-mas-personas/">Ayúdanos a llegar a más personas</a>.</p>
+      <p>Conoce nuestras opciones de alianza o recomendación: <a class="underline text-navy-900 font-medium hover:text-gold-700" href="/ayudanos-a-llegar-a-mas-personas/">Trabaja con nosotros o recomiéndanos</a>.</p>
     </div>
     ${contactFormHtml()}` });
 
@@ -1180,12 +1180,12 @@ function otherPages() {
 
   simple({
     url: '/ayudanos-a-llegar-a-mas-personas/',
-    title: 'Ayúdanos a llegar a más personas | Derechos con Dignidad',
-    desc: 'Tu recomendación abre oportunidades para quienes necesitan orientación jurídica tras un accidente de tránsito o lesiones corporales en Medellín y Antioquia.',
-    h1: 'Ayúdanos a llegar a más personas',
-    sub: 'Tu recomendación puede abrir nuevas oportunidades y alivio para quienes sufrieron un accidente o lesión en la vía.',
-    kicker: 'Acceso a la justicia y comunidad',
-    crumbs: [['Inicio', '/'], ['Ayúdanos a llegar a más personas', '/ayudanos-a-llegar-a-mas-personas/']],
+    title: 'Trabaja con nosotros o recomiéndanos | Derechos con Dignidad',
+    desc: 'Alianzas profesionales y recomendaciones para que víctimas de accidentes de tránsito y lesiones corporales en Medellín accedan a orientación jurídica justa.',
+    h1: 'Trabaja con nosotros o recomiéndanos',
+    sub: 'Alianzas, colaboración profesional y recomendaciones para orientar a personas lesionadas en accidentes de tránsito.',
+    kicker: 'Alianzas y recomendaciones',
+    crumbs: [['Inicio', '/'], ['Trabaja con nosotros o recomiéndanos', '/ayudanos-a-llegar-a-mas-personas/']],
     inner: innerRecomendar,
     schema: [faqSchema(faqsRecomendar)]
   });
