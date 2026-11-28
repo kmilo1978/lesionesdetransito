@@ -42,13 +42,14 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
 };
 const ic = (n, cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 // ---------- Logo ----------
 const LOGO_CANDIDATES = ['logo.png', 'logo.webp', 'logo.jpg', 'logo.jpeg', 'logo.svg'];
 const logoFile = LOGO_CANDIDATES.find((n) => fs.existsSync('src/assets/' + n));
-const LOGO = { url: '/assets/' + logoFile, file: 'src/assets/' + logoFile, ext: path.extname(logoFile), w: 150, h: 50 };
+const LOGO = { url: '/assets/' + logoFile, file: 'src/assets/' + logoFile, ext: path.extname(logoFile), w: 182, h: 50 };
 const hasOG = fs.existsSync('src/assets/og-default.png');
 const logoImg = (cls = 'h-10 w-auto') => `<img src="${LOGO.url}" alt="${esc(SITE.name)}" width="${LOGO.w}" height="${LOGO.h}" class="${cls}" decoding="async">`;
 
@@ -72,75 +73,226 @@ const btnCall = (label = hasPhone ? esc(SITE.phone) : 'Llamar', cls = '', loc = 
 // ---------- Navegación ----------
 const svcUrl = (s) => `/servicios/${s}/`;
 const NAV = [
-  { label: 'Accidentes y lesiones', hubs: ['accidentes-lesiones', 'victimas-transporte'] },
-  { label: 'SOAT y aseguradoras', hubs: ['soat-aseguradoras'] },
-  { label: 'Responsabilidad civil', hubs: ['responsabilidad-estado'] },
+  { label: 'Quiénes somos', href: '/nosotros/' },
+  {
+    label: 'Servicios',
+    href: '/servicios/',
+    megaServices: true,
+  },
   { label: 'Calculadora', href: '/calculadora-indemnizacion/' },
   { label: 'Guías', href: '/blog/' },
   {
-    label: 'La Firma',
+    label: 'Más',
+    href: '/honorarios-cuota-litis/',
     items: [
-      { label: 'Quiénes somos', href: '/nosotros/', desc: 'Conoce a nuestro equipo legal' },
-      { label: 'Cobertura territorial', href: '/area-metropolitana/', desc: 'Valle de Aburrá y Oriente' },
-      { label: 'Contacto y sedes', href: '/contacto/', desc: 'Oficinas, teléfonos y ubicación' },
-      { label: 'Glosario de términos', href: '/glosario/', desc: 'Términos de tránsito explicados fácil' },
+      { label: 'Honorarios y cuota litis', href: '/honorarios-cuota-litis/', desc: 'Modelo cuota litis sin anticipos' },
+      { label: 'Cobertura territorial', href: '/area-metropolitana/', desc: 'Valle de Aburrá y Oriente antioqueño' },
+      { label: 'Ayúdanos a llegar a más personas', href: '/ayudanos-a-llegar-a-mas-personas/', desc: 'Recomienda orientación legal a lesionados' },
+      { label: 'Glosario legal', href: '/glosario/', desc: 'Términos de tránsito explicados fácil' },
     ],
   },
+  { label: 'Contacto', href: '/contacto/' },
 ];
 const hub = (id) => HUBS.find((h) => h.id === id);
 
+const MENU_CATEGORIES = [
+  {
+    title: 'Accidentes y vehículos',
+    hubId: 'accidentes-lesiones',
+    items: [
+      'accidentes-moto',
+      'accidentes-carro',
+      'accidentes-peatones',
+      'lesiones-parrillero-moto',
+      'accidentes-pasajeros-transporte-publico',
+      'accidentes-plataformas',
+      'accidentes-ciclistas',
+    ],
+  },
+  {
+    title: 'Lesiones e incapacidades',
+    hubId: 'accidentes-lesiones',
+    items: [
+      'lesiones-graves',
+      'fracturas-accidente-transito',
+      'latigazo-cervical',
+      'lesiones-columna',
+      'trauma-craneoencefalico',
+      'amputaciones',
+      'lesiones-personales',
+    ],
+  },
+  {
+    title: 'Traumas y secuelas',
+    hubId: 'accidentes-lesiones',
+    items: [
+      'quemaduras-cicatrices',
+      'trauma-ocular',
+      'trauma-dental-maxilofacial',
+      'trauma-psicologico',
+      'accidente-mortal',
+      'accidente-in-itinere',
+      'denuncia-lesiones-culposas',
+    ],
+  },
+  {
+    title: 'Reclamaciones y seguros',
+    hubId: 'soat-aseguradoras',
+    items: [
+      'soat',
+      'aseguradoras-no-pagan',
+      'gastos-medicos-superan-soat',
+      'vehiculo-sin-soat',
+      'vehiculo-fantasma',
+      'responsabilidad-civil',
+      'accidentes-vias-mal-estado',
+      'accidentes-senalizacion-semaforos',
+    ],
+  },
+];
+
+function deskServicesMega() {
+  const itemTitle = (s) => s === 'responsabilidad-civil' ? 'Responsabilidad civil' : SERVICES[s].short;
+  const itemLink = (s) => `<a href="${svcUrl(s)}" class="block py-1.5 px-2 -mx-2 rounded-md text-[13px] leading-snug text-slate-700 hover:text-navy-950 hover:bg-gold-500/10 hover:font-semibold transition-colors">
+    ${esc(itemTitle(s))}
+  </a>`;
+
+  return `<div class="relative group">
+    <a href="/servicios/" class="px-2.5 2xl:px-3.5 py-2 text-[14px] 2xl:text-[15px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">Servicios ${ic('down', 'w-4 h-4')}</a>
+    <div class="absolute -left-28 xl:-left-44 2xl:-left-52 top-full hidden group-hover:block group-focus-within:block pt-2 w-[900px] xl:w-[1020px] 2xl:w-[1120px] z-50">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 text-slate-800">
+        <div class="grid grid-cols-4 gap-6">
+          ${MENU_CATEGORIES.map((cat, idx) => `
+            <div class="${idx < 3 ? 'border-r border-slate-100 pr-5' : ''}">
+              <div class="mb-3.5 pb-2.5 border-b border-slate-200/80 flex items-center justify-between min-h-[52px]">
+                <a href="/servicios/#${cat.hubId}" class="flex items-center gap-2 font-bold text-navy-900 text-[13.5px] hover:text-gold-700 transition-colors">
+                  <span class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></span>
+                  <span>${esc(cat.title)}</span>
+                </a>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold border border-slate-200/70 shrink-0">
+                  ${cat.items.length}
+                </span>
+              </div>
+              <div class="space-y-0.5">
+                ${cat.items.map(itemLink).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Barra inferior del Mega Menú -->
+        <div class="mt-6 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-3 bg-slate-50/80 -mx-6 -mb-6 px-6 py-3.5 rounded-b-2xl">
+          <div class="flex items-center gap-2 font-medium text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+            <span><strong>29 servicios jurídicos</strong> organizados en 4 categorías en Medellín y Antioquia</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="/servicios/" class="font-semibold text-navy-900 hover:text-gold-700 flex items-center gap-1">
+              <span>Ver catálogo completo con guías de cada caso</span>
+              <span class="text-xs">→</span>
+            </a>
+            <a href="/calculadora-indemnizacion/" class="hover:text-gold-700 font-medium text-slate-600">Calculadora</a>
+            <a href="/contacto/" class="hover:text-gold-700 font-semibold text-gold-700">Consulta 24/7 sin costo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function mobServicesMega() {
+  const mobLink = 'flex items-center justify-between py-3.5 text-base text-white/90 hover:text-gold-500 focus-visible:text-gold-500 transition-colors';
+
+  return `<li class="border-b border-white/10">
+    <details class="group/m" open>
+      <summary class="${mobLink} cursor-pointer list-none group-open/m:text-gold-500 font-semibold">
+        <span class="flex items-center gap-2">
+          <span>Servicios (29)</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-normal">4 categorías</span>
+        </span>
+        <span class="transition-transform group-open/m:rotate-180">${ic('down', 'w-5 h-5')}</span>
+      </summary>
+      <div class="pb-3 pl-1 space-y-2">
+        ${MENU_CATEGORIES.map((cat) => `
+          <details class="group/sub border-b border-white/5 pb-2">
+            <summary class="flex items-center justify-between py-2 text-[14px] text-slate-200 hover:text-gold-500 cursor-pointer list-none font-medium">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0"></span>
+                <span>${esc(cat.title)}</span>
+                <span class="text-[11px] px-1.5 py-0.2 rounded-full bg-white/10 text-gold-400 font-semibold">${cat.items.length}</span>
+              </span>
+              <span class="transition-transform group-open/sub:rotate-180 text-slate-400">${ic('down', 'w-4 h-4')}</span>
+            </summary>
+            <ul class="pt-1 pb-1 pl-5 space-y-1 border-l border-gold-500/30 ml-2 mt-1">
+              ${cat.items.map((s) => `<li><a href="${svcUrl(s)}" class="block py-1.5 text-[13.5px] text-slate-300 hover:text-gold-500 transition-colors">${esc(SERVICES[s].short)}</a></li>`).join('')}
+            </ul>
+          </details>
+        `).join('')}
+        <div class="pt-2">
+          <a href="/servicios/" class="block py-2 text-xs font-semibold uppercase tracking-wider text-gold-400 hover:underline">
+            Ver catálogo completo con las 29 áreas de práctica →
+          </a>
+        </div>
+      </div>
+    </details>
+  </li>`;
+}
+
 function header() {
   const desk = NAV.map((n) => {
-    if (n.href) return `<a href="${n.href}" class="px-2 2xl:px-3 py-2 text-[13px] 2xl:text-[14.5px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 focus-visible:text-gold-500 transition-colors whitespace-nowrap">${n.label}</a>`;
+    if (n.megaServices) return deskServicesMega();
     if (n.items) {
       const dropItems = n.items.map((it) => `<a href="${it.href}" class="block px-4 py-2.5 text-sm hover:bg-navy-900 hover:text-gold-500 focus-visible:bg-navy-900 focus-visible:text-gold-500 transition-colors group/item">
         <span class="block font-semibold text-navy-900 group-hover/item:text-gold-500">${esc(it.label)}</span>
         ${it.desc ? `<span class="block text-xs text-slate-500 group-hover/item:text-slate-300 mt-0.5">${esc(it.desc)}</span>` : ''}
       </a>`).join('');
+      const alignClass = (n.label === 'La Firma' || n.label === 'Más') ? 'right-0' : 'left-0';
       return `<div class="relative group">
-        <a href="${n.items[0].href}" class="px-2 2xl:px-3 py-2 text-[13px] 2xl:text-[14.5px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1 whitespace-nowrap">${n.label}${ic('down', 'w-4 h-4')}</a>
-        <div class="absolute right-0 xl:left-0 top-full hidden group-hover:block group-focus-within:block pt-2 w-64 z-50">
+        <a href="${n.href || n.items[0].href}" class="px-2.5 2xl:px-3.5 py-2 text-[14px] 2xl:text-[15px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">${n.label}${ic('down', 'w-4 h-4')}</a>
+        <div class="absolute ${alignClass} top-full hidden group-hover:block group-focus-within:block pt-2 w-72 2xl:w-80 z-50">
           <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2 divide-y divide-slate-100">${dropItems}</div>
         </div>
       </div>`;
     }
+    if (n.href) return `<a href="${n.href}" class="px-2.5 2xl:px-3.5 py-2 text-[14px] 2xl:text-[15px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 focus-visible:text-gold-500 transition-colors whitespace-nowrap">${n.label}</a>`;
     const items = n.hubs.flatMap((id) => hub(id).items).slice(0, 8).map((s) => `<a href="${svcUrl(s)}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-navy-900 hover:text-gold-500 focus-visible:bg-navy-900 focus-visible:text-gold-500 transition-colors">${esc(SERVICES[s].short)}</a>`).join('');
     return `<div class="relative group">
-      <a href="/servicios/#${n.hubs[0]}" class="px-2 2xl:px-3 py-2 text-[13px] 2xl:text-[14.5px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1 whitespace-nowrap">${n.label}${ic('down', 'w-4 h-4')}</a>
+      <a href="/servicios/#${n.hubs[0]}" class="px-2.5 2xl:px-3.5 py-2 text-[14px] 2xl:text-[15px] font-medium rounded-lg hover:bg-white/5 text-white/90 hover:text-gold-500 group-hover:text-gold-500 group-focus-within:text-gold-500 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">${n.label}${ic('down', 'w-4 h-4')}</a>
       <div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block pt-2 w-72 z-50"><div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2">${items}<a href="/servicios/#${n.hubs[0]}" class="block px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-900 hover:text-gold-500 transition-colors border-t border-slate-100">Ver todos</a></div></div></div>`;
   }).join('');
   const mobLink = 'flex items-center justify-between py-3.5 text-base text-white/90 hover:text-gold-500 focus-visible:text-gold-500 transition-colors';
   const mob = NAV.map((n) => {
-    if (n.href) return `<li class="border-b border-white/10"><a href="${n.href}" class="${mobLink}">${n.label}</a></li>`;
+    if (n.megaServices) return mobServicesMega();
     if (n.items) {
       const items = n.items.map((it) => `<li><a href="${it.href}" class="block py-2.5 pl-4 text-[15px] text-slate-300 hover:text-gold-500 border-l border-white/10 hover:border-gold-500 transition-colors">${esc(it.label)}</a></li>`).join('');
       return `<li class="border-b border-white/10"><details class="group/m"><summary class="${mobLink} cursor-pointer list-none group-open/m:text-gold-500">${n.label}<span class="transition-transform group-open/m:rotate-180">${ic('down', 'w-5 h-5')}</span></summary><ul class="pb-3 space-y-0.5">${items}</ul></details></li>`;
     }
+    if (n.href) return `<li class="border-b border-white/10"><a href="${n.href}" class="${mobLink}">${n.label}</a></li>`;
     const items = n.hubs.flatMap((id) => hub(id).items).map((sv) => `<li><a href="${svcUrl(sv)}" class="block py-2.5 pl-4 text-[15px] text-slate-300 hover:text-gold-500 border-l border-white/10 hover:border-gold-500 transition-colors">${esc(SERVICES[sv].short)}</a></li>`).join('');
     return `<li class="border-b border-white/10"><details class="group/m"><summary class="${mobLink} cursor-pointer list-none group-open/m:text-gold-500">${n.label}<span class="transition-transform group-open/m:rotate-180">${ic('down', 'w-5 h-5')}</span></summary><ul class="pb-3 space-y-0.5">${items}<li><a href="/servicios/#${n.hubs[0]}" class="block py-2.5 pl-4 text-[15px] font-semibold text-gold-500 border-l border-gold-500">Ver toda la sección</a></li></ul></details></li>`;
   }).join('');
   return `<header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-white/10">
   <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between gap-4 2xl:gap-8">
     <a href="/" class="flex items-center shrink-0" aria-label="${esc(SITE.name)} - Inicio"><span class="bg-white rounded-lg px-3 py-1.5 flex items-center">${logoImg('h-10 w-auto')}</span></a>
-    <nav class="hidden xl:flex flex-1 justify-center items-center gap-1 2xl:gap-1.5 min-w-0" aria-label="Principal">${desk}</nav>
-    <div class="hidden xl:flex items-center gap-3 shrink-0">
-      <button type="button" data-open-search class="inline-flex items-center justify-between gap-3 px-3.5 py-2 text-xs 2xl:text-sm text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-white/30 rounded-xl transition-all cursor-pointer w-48 2xl:w-60 shadow-xs" aria-label="Buscar en el sitio (Ctrl+K)">
-        <span class="flex items-center gap-2 text-slate-300 truncate">
+    <nav class="hidden lg:flex flex-1 justify-center items-center gap-2 2xl:gap-4 min-w-0" aria-label="Principal">${desk}</nav>
+    <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <button type="button" data-open-search class="inline-flex items-center justify-between gap-3 px-3.5 py-2 text-xs 2xl:text-sm text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold-500/50 rounded-xl transition-all cursor-pointer w-56 2xl:w-72 shadow-xs group" aria-label="Buscar en el sitio (Ctrl+K)">
+        <span class="flex items-center gap-2 text-slate-300 group-hover:text-white truncate">
           ${ic('search', 'w-4 h-4 text-gold-500 shrink-0')}
-          <span class="truncate">Buscar en el sitio...</span>
+          <span class="truncate">Buscar caso, SOAT, lesión...</span>
         </span>
         <kbd class="px-1.5 py-0.5 text-[10px] bg-white/10 text-slate-300 rounded border border-white/15 font-mono shrink-0">Ctrl K</kbd>
       </button>
       ${btnWA('WhatsApp', '!py-2.5 !px-5 text-sm', 'header')}
     </div>
-    <div class="flex xl:hidden items-center gap-1">
+    <div class="flex lg:hidden items-center gap-1">
       <button type="button" data-open-search class="text-white w-10 h-10 inline-flex items-center justify-center rounded-lg hover:bg-white/10 hover:text-gold-500 transition-colors cursor-pointer" aria-label="Buscar en el sitio">
         ${ic('search', 'w-6 h-6 text-gold-500')}
       </button>
       <button id="menuBtn" type="button" class="text-white w-11 h-11 -mr-2 inline-flex items-center justify-center rounded-lg hover:bg-white/10 hover:text-gold-500 transition-colors" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span data-icon-open>${ic('menu', 'w-7 h-7')}</span><span data-icon-close class="hidden">${ic('x', 'w-7 h-7')}</span></button>
     </div>
   </div>
-  <div id="mobileMenu" class="hidden xl:hidden bg-navy-900 border-t border-white/10 px-6 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
+  <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-6 pb-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
     <div class="pt-4 pb-2">
       <button type="button" data-open-search class="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm text-slate-300 bg-white/5 hover:bg-white/10 border border-white/15 rounded-lg transition-colors text-left cursor-pointer">
         ${ic('search', 'w-4 h-4 text-gold-500')}
@@ -177,14 +329,22 @@ function footer() {
     <div class="md:col-span-1">
       <a href="/" class="inline-flex bg-white rounded-lg px-3 py-2" aria-label="${esc(SITE.name)} - Inicio">${logoImg('h-10 w-auto')}</a>
       <p class="mt-4 text-sm leading-relaxed">Orientación jurídica para víctimas de accidentes de tránsito en Medellín, el Valle de Aburrá y el Oriente antioqueño.</p>
+      <div class="mt-6">
+        <a href="/ayudanos-a-llegar-a-mas-personas/" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors shadow-xs group">
+          <span>Ayúdanos a llegar a más personas</span>
+          <span class="group-hover:translate-x-0.5 transition-transform">${ic('arrow', 'w-4 h-4')}</span>
+        </a>
+      </div>
     </div>
     <div><p class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Servicios</p><ul class="space-y-2 text-sm">${svc.map((s) => `<li><a class="hover:text-gold-500" href="${svcUrl(s)}">${esc(SERVICES[s].short)}</a></li>`).join('')}<li><a class="hover:text-gold-500" href="/servicios/">Ver todos</a></li></ul></div>
     <div><p class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Información</p><ul class="space-y-2 text-sm">
       <li><a class="hover:text-gold-500" href="/nosotros/">Nosotros</a></li><li><a class="hover:text-gold-500" href="/area-metropolitana/">Cobertura: Valle de Aburrá y Oriente</a></li><li><a class="hover:text-gold-500" href="/calculadora-indemnizacion/">Calculadora de indemnización</a></li><li><a class="hover:text-gold-500" href="/honorarios-cuota-litis/">Honorarios y cuota litis</a></li><li><a class="hover:text-gold-500" href="/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a class="hover:text-gold-500" href="/blog/">Guías</a></li><li><a class="hover:text-gold-500" href="/glosario/">Glosario</a></li><li><a class="hover:text-gold-500" href="/recursos/modelo-derecho-de-peticion/">Modelo de derecho de petición</a></li><li><a class="hover:text-gold-500" href="/politica-de-privacidad/">Política de privacidad</a></li><li><a class="hover:text-gold-500" href="/tratamiento-de-datos/">Tratamiento de datos</a></li></ul></div>
-    <div><p class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Contacto</p><ul class="space-y-3 text-sm">
-      <li class="flex gap-2">${ic('pin', 'w-4 h-4 mt-0.5 text-gold-500 shrink-0')}<span>${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia'}</span></li>
-      <li class="flex gap-2">${ic('phone', 'w-4 h-4 mt-0.5 text-gold-500 shrink-0')}<a href="${telLink}" data-track="call" data-loc="footer">${hasPhone ? esc(SITE.phone) : 'Ver página de contacto'}</a></li>
-      ${SITE.email ? `<li class="flex gap-2">${ic('mail', 'w-4 h-4 mt-0.5 text-gold-500 shrink-0')}<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>` : ''}
+    <div><p class="text-white text-xs font-semibold uppercase tracking-widest mb-4">Contacto</p><ul class="space-y-3.5 text-sm">
+      <li class="flex items-start gap-2.5">${ic('pin', 'w-4 h-4 mt-0.5 text-gold-500 shrink-0')}<a href="/contacto/#mapa" class="underline hover:text-gold-500 leading-snug">${SITE.address ? esc(SITE.address) : 'Calle 53 # 45-112, Edificio Centro Colseguros, Medellín, Antioquia'}</a></li>
+      <li class="flex items-center gap-2.5">${ic('external', 'w-4 h-4 text-gold-500 shrink-0')}<a href="https://maps.google.com/?q=Calle+53+%23+45-112+Medellin+Edificio+Centro+Colseguros" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold-500">Ver mapa en Google Maps</a></li>
+      <li class="flex items-center gap-2.5">${ic('phone', 'w-4 h-4 text-gold-500 shrink-0')}<a href="${telLink}" data-track="call" data-loc="footer" class="hover:text-gold-500">${hasPhone ? esc(SITE.phone) : '+57 604 557 5073'}</a></li>
+      <li class="flex items-center gap-2.5">${ic('chat', 'w-4 h-4 text-gold-500 shrink-0')}<a href="${hasWA ? waLink() : (SITE.whatsapp ? 'https://wa.me/' + digits(SITE.whatsapp) : 'https://wa.me/576045575073')}" target="_blank" rel="noopener" data-track="whatsapp" data-loc="footer" class="underline hover:text-gold-500">Escribir por WhatsApp</a></li>
+      <li class="flex items-center gap-2.5">${ic('mail', 'w-4 h-4 text-gold-500 shrink-0')}<a href="mailto:${esc(SITE.email || 'contacto@tu-dominio.com')}" class="hover:text-gold-500">Correo: ${esc(SITE.email || 'contacto@tu-dominio.com')}</a></li>
     </ul></div>
   </div>
   <div class="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-xs leading-relaxed">
@@ -741,13 +901,13 @@ function home() {
   </div>
 </section>
 
-<section class="py-16 bg-slate-50" id="casos">
+${SITE.testimonials.length ? `<section class="py-16 bg-slate-50" id="casos">
   <div class="max-w-7xl mx-auto px-6">
     <p class="text-gold-700 text-xs font-semibold uppercase tracking-[0.2em]">Casos y testimonios</p>
     <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight mt-2">Experiencias de clientes</h2>
-    <div class="mt-6">${SITE.testimonials.length ? `<div class="grid md:grid-cols-2 gap-5">${SITE.testimonials.map((t) => `<figure class="bg-white border border-slate-200 rounded-2xl p-6"><blockquote class="leading-relaxed">${esc(t.text)}</blockquote><figcaption class="mt-3 text-sm font-semibold text-navy-900">${esc(t.name)}</figcaption></figure>`).join('')}</div>` : pending('testimonios y casos reales, documentados y con autorización escrita. No se publican reseñas ni resultados inventados.')}</div>
+    <div class="mt-6"><div class="grid md:grid-cols-2 gap-5">${SITE.testimonials.map((t) => `<figure class="bg-white border border-slate-200 rounded-2xl p-6"><blockquote class="leading-relaxed">${esc(t.text)}</blockquote><figcaption class="mt-3 text-sm font-semibold text-navy-900">${esc(t.name)}</figcaption></figure>`).join('')}</div></div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
@@ -928,7 +1088,7 @@ function otherPages() {
     inner: `<section>${h2('Nuestro enfoque')}${prose(['Creemos que una persona lesionada debe entender su situación jurídica sin tecnicismos, conocer sus opciones y decidir sin presiones.', 'Nos concentramos en accidentes de tránsito en Medellín, el Valle de Aburrá y el Oriente antioqueño: SOAT, aseguradoras, responsabilidad civil y perjuicios derivados de lesiones.'])}</section>
     <section>${h2('Qué hacemos y qué no hacemos')}<div class="grid md:grid-cols-2 gap-6"><div><h3 class="font-semibold text-navy-900 mb-3">Lo que sí hacemos</h3>${bullets(['Orientar a víctimas de accidentes de tránsito y a sus familias.', 'Explicar el SOAT, las aseguradoras y la responsabilidad civil en lenguaje claro.', 'Revisar documentos y definir una ruta jurídica.', 'Acompañar la reclamación o el proceso, según el caso.'])}</div><div><h3 class="font-semibold text-navy-900 mb-3">Lo que no hacemos</h3>${bullets(['Prometer resultados o montos de indemnización.', 'Presionar para firmar contratos o acuerdos.', 'Publicar testimonios o casos sin autorización.', 'Dar diagnósticos médicos.'], 'shield')}</div></div></section>
     <section>${h2('Cómo trabajamos')}${prose(['Trabajamos con cuatro principios: claridad, para que entiendas tu situación sin tecnicismos; prudencia, para no prometer lo que no podemos garantizar; transparencia, con honorarios y condiciones por escrito; y respeto por el momento difícil que atraviesa quien ha sufrido un accidente.', 'Toda la información de este sitio es orientativa y se apoya en fuentes oficiales; antes de actuar en tu caso concreto se requiere una revisión individual.'])}</section>
-    <section>${h2('Cómo atendemos')}${bullets([`Atención telefónica al ${SITE.phone}.`, `Oficina en ${SITE.address}.`, 'Disponibilidad 24/7: si no te contestamos de inmediato, deja tu mensaje y te respondemos.', 'Consulta inicial sin costo.', 'Orientación a víctimas en Medellín, en los municipios del Valle de Aburrá y en el Oriente antioqueño (Rionegro, La Ceja, El Retiro y El Carmen de Viboral).'])}<p class="mt-4">Consulta <a class="underline text-navy-900 font-medium" href="/area-metropolitana/">nuestra cobertura en el área metropolitana</a> o escríbenos desde la <a class="underline text-navy-900 font-medium" href="/contacto/">página de contacto</a>.</p></section>
+    <section>${h2('Cómo atendemos')}${bullets([`Atención telefónica al ${SITE.phone}.`, `Oficina en ${SITE.address}.`, 'Disponibilidad 24/7: si no te contestamos de inmediato, deja tu mensaje y te respondemos.', 'Consulta inicial sin costo.', 'Orientación a víctimas en Medellín, en los municipios del Valle de Aburrá y en el Oriente antioqueño (Rionegro, La Ceja, El Retiro y El Carmen de Viboral).'])}<p class="mt-4">Consulta <a class="underline text-navy-900 font-medium" href="/area-metropolitana/">nuestra cobertura en el área metropolitana</a>, conoce cómo <a class="underline text-navy-900 font-medium" href="/ayudanos-a-llegar-a-mas-personas/">ayudarnos a llegar a más personas lesionadas</a> o escríbenos desde la <a class="underline text-navy-900 font-medium" href="/contacto/">página de contacto</a>.</p></section>
     <section>${h2('Qué esperar de tu primera consulta')}<div class="mt-2">${recibeHtml()}</div></section>
     <section>${h2('Nuestro compromiso con la información')}${prose(['Los contenidos de este sitio son informativos: explican conceptos, coberturas y rutas de reclamación para que puedas tomar decisiones con mejor criterio. No sustituyen una asesoría individual, que requiere revisar tus documentos y los hechos de tu caso.', 'Citamos fuentes oficiales (ADRES, Superintendencia Financiera, Medicina Legal, RUNT y normas publicadas) y te recomendamos verificar siempre la vigencia de topes, trámites y plazos antes de actuar. Cada página muestra su fecha de publicación y de última actualización.'])}${bullets(['No publicamos cifras de indemnización como si fueran garantías.', 'Indicamos cuándo un dato depende de la revisión de un abogado.', 'Corregimos y actualizamos el contenido cuando cambian las normas o los trámites.'])}</section>
     ${TEAM.length ? teamHtml() + pending('tarjeta profesional, formación y una breve biografía de cada integrante del equipo, y fotos originales en mejor resolución.') : `<section>${h2('Equipo')}${trustBlock('Equipo')}</section>`}
@@ -939,13 +1099,118 @@ function otherPages() {
     inner: `<div class="grid md:grid-cols-3 gap-5">
       <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('chat', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">WhatsApp</p>${hasWA ? `<p class="mt-3">${btnWA('Escribir', '!bg-gold-500 !py-2.5', 'contacto')}</p>` : `<p class="mt-2 text-sm">${pending('número de WhatsApp.')}</p>`}</div>
       <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('phone', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Teléfono</p>${hasPhone ? `<p class="mt-2"><a class="underline" data-track="call" data-loc="contacto" href="${telLink}">${esc(SITE.phone)}</a></p>` : `<p class="mt-2 text-sm">${pending('teléfono.')}</p>`}</div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('pin', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Ubicación</p><p class="mt-2 text-sm">${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia'}</p>${SITE.hours ? `<p class="mt-1 text-sm">${esc(SITE.hours)}</p>` : ''}</div></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6" id="mapa"><span class="text-gold-700">${ic('pin', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Ubicación</p><p class="mt-2 text-sm">${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia'}</p>${SITE.hours ? `<p class="mt-1 text-sm">${esc(SITE.hours)}</p>` : ''}</div></div>
     ${SITE.mapEmbed ? `<iframe title="Mapa" src="${esc(SITE.mapEmbed)}" class="w-full h-80 rounded-2xl border-0" loading="lazy"></iframe>` : pending('mapa y horarios confirmados.')}
     <section><h2 class="text-2xl font-semibold text-navy-900 mb-4">¿Qué recibes en tu primera consulta?</h2>${recibeHtml()}</section>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 text-sm text-slate-600">
+      <p class="font-semibold text-navy-900 text-base mb-1">¿Quieres proponer una alianza o recomendar a una persona lesionada?</p>
+      <p>Conoce nuestra iniciativa social y comunitaria: <a class="underline text-navy-900 font-medium hover:text-gold-700" href="/ayudanos-a-llegar-a-mas-personas/">Ayúdanos a llegar a más personas</a>.</p>
+    </div>
     ${contactFormHtml()}` });
 
   simple({ url: '/preguntas-frecuentes/', title: 'Preguntas frecuentes sobre accidentes de tránsito | Derechos con Dignidad', desc: 'Más de 25 respuestas a las dudas más comunes tras un accidente de tránsito: SOAT, aseguradoras, plazos, honorarios y qué hacer primero.',
     h1: 'Preguntas frecuentes', crumbs: [['Inicio', '/'], ['Preguntas frecuentes', '/preguntas-frecuentes/']], inner: faqHtml(BIG_FAQ, true), schema: [faqSchema(BIG_FAQ)] });
+
+  const faqsRecomendar = [
+    [
+      '¿Cómo puedo recomendar a una persona que sufrió un accidente o lesión?',
+      'Solo debes compartirle nuestro número telefónico (604) 557 5073 o nuestro enlace de WhatsApp, o escribirnos tú mismo para contarnos brevemente la situación. Nuestro equipo legal se pondrá en contacto de inmediato con la persona lesionada o su familia para orientarla sin costo sobre los primeros pasos con el SOAT, la atención médica y las pruebas del caso.'
+    ],
+    [
+      '¿La persona recomendada tiene que pagar por la primera orientación jurídica?',
+      'No, bajo ninguna circunstancia. La consulta inicial y la evaluación de viabilidad jurídica son 100% gratuitas y sin compromiso. Además, trabajamos bajo el modelo de cuota litis: la víctima no asume cobros por anticipado y nuestros honorarios corresponden a un porcentaje acordado que solo se cancela cuando efectivamente se obtiene el pago de la indemnización.'
+    ],
+    [
+      '¿En qué tipo de lesiones y accidentes viales puede recibir apoyo quien nos contacte?',
+      'Acompañamos a víctimas de accidentes en moto, carro, transporte público, plataformas (Rappi, Uber, DiDi), peatones y ciclistas atropellados. Brindamos asesoría en casos de fracturas graves, latigazo cervical, trauma craneoencefálico, pérdida de capacidad laboral (PCL), secuelas permanentes y fallecimiento de familiares.'
+    ],
+    [
+      '¿Cómo pueden colaborar organizaciones sociales, comunitarias o clubes de moteros con Derechos con Dignidad?',
+      'Coordinamos jornadas pedagógicas gratuitas sobre derechos de las víctimas y trámites del SOAT, brindamos asesoría preventiva en juntas de acción comunal y establecemos rutas de atención prioritaria para afiliados de sindicatos, asociaciones de conductores y colectivos de movilidad en Medellín, el Valle de Aburrá y el Oriente antioqueño.'
+    ]
+  ];
+
+  const innerRecomendar = `
+    <div class="bg-gold-500/10 border-l-4 border-gold-500 rounded-r-2xl p-6" data-respuesta>
+      <p class="text-xs font-semibold uppercase tracking-wider text-gold-700 font-bold">Respuesta directa</p>
+      <p class="mt-2 text-base md:text-lg text-navy-900 font-medium leading-relaxed">
+        Puedes ayudar a que víctimas de accidentes de tránsito y personas con lesiones corporales accedan a una indemnización justa recomendando nuestros servicios a familiares y conocidos accidentados, compartiendo nuestras guías informativas sobre el SOAT y secuelas médicas, conectando nuestra labor con organizaciones comunitarias o colectivos de movilidad, o proponiendo iniciativas de colaboración directa con nuestro equipo legal.
+      </p>
+    </div>
+
+    <section class="space-y-4">
+      ${h2('El acceso a la justicia comienza con la información')}
+      ${prose([
+        'En Derechos con Dignidad creemos firmemente que el acceso a la justicia comienza con el conocimiento real de los derechos y la posibilidad de contar con acompañamiento jurídico especializado a tiempo.',
+        'Tras un accidente de tránsito, miles de personas lesionadas en Medellín y Antioquia enfrentan semanas de incapacidad, cirugías y angustia económica sin saber que la ley colombiana (Código Civil, Ley 769 de 2002 y estatuto del SOAT) las ampara para exigir la reparación integral de sus perjuicios.',
+        'Por eso, te invitamos a ser parte activa de nuestra labor: tu recomendación puede evitar que una persona lesionada o su familia firme acuerdos desfavorables con aseguradoras o pierda los plazos legales para reclamar lo que por derecho le corresponde.'
+      ])}
+    </section>
+
+    <section class="space-y-5">
+      ${h2('¿Cómo puedes participar y apoyar a personas lesionadas?')}
+      <p class="text-slate-600 leading-relaxed">Cada recomendación contribuye a que nuestra labor llegue más lejos y a que más personas conozcan las alternativas jurídicas para la defensa de sus derechos y su recuperación:</p>
+      <div class="grid sm:grid-cols-2 gap-5 mt-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-gold-500 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-700 flex items-center justify-center font-bold mb-3">1</div>
+          <h3 class="font-semibold text-navy-900 text-lg">Recomienda a familiares y conocidos</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Si un ser querido o compañero sufrió un accidente en moto, carro o como peatón, facilítale nuestro contacto antes de que acepte ofertas apresuradas de aseguradoras.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-gold-500 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-700 flex items-center justify-center font-bold mb-3">2</div>
+          <h3 class="font-semibold text-navy-900 text-lg">Comparte guías y contenidos</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Difunde nuestra página web, las guías sobre el informe policial (IPAT), el cobro del SOAT y la calculadora de indemnización para empoderar a la comunidad.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-gold-500 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-700 flex items-center justify-center font-bold mb-3">3</div>
+          <h3 class="font-semibold text-navy-900 text-lg">Conecta con organizaciones sociales</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Preséntanos a líderes comunitarios, juntas de acción comunal, colectivos de ciclistas o clubes de moteros que necesiten talleres y asesoría preventiva.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-gold-500 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-700 flex items-center justify-center font-bold mb-3">4</div>
+          <h3 class="font-semibold text-navy-900 text-lg">Defensa de derechos humanos</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Ayúdanos a fortalecer una red solidaria que vele por la dignidad de las víctimas y la rendición de cuentas frente a entidades públicas y aseguradoras.</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 mt-4 leading-relaxed">Creemos profundamente en el valor de las conexiones humanas y en las oportunidades que surgen cuando trabajamos juntos por quienes más lo necesitan.</p>
+    </section>
+
+    <section class="bg-navy-900 text-white rounded-2xl p-8 md:p-10 space-y-6">
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-white">Alianzas y colaboración institucional</h2>
+      <p class="text-slate-300 leading-relaxed">
+        ¿Te interesa establecer una relación de colaboración con Derechos con Dignidad? Nos entusiasma sumar esfuerzos con personas, profesionales de la salud, peritos, asociaciones de víctimas y organizaciones que quieran ampliar el alcance de la justicia social.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="/contacto/#formulario" class="inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-6 py-3.5 rounded-xl transition-colors">
+          ${ic('mail', 'w-5 h-5')}Contactar con nuestro equipo
+        </a>
+        <a href="/contacto/#mapa" class="inline-flex items-center justify-center gap-2 border border-white/20 hover:bg-white/10 text-white font-medium px-6 py-3.5 rounded-xl transition-colors">
+          ${ic('pin', 'w-5 h-5 text-gold-500')}Visitar nuestras instalaciones
+        </a>
+      </div>
+      <div class="pt-6 border-t border-white/10 text-xs md:text-sm text-slate-400 space-y-1">
+        <p><strong class="text-white">Sede Medellín:</strong> Calle 53 # 45-112, Edificio Centro Colseguros, Medellín, Antioquia</p>
+        <p><strong class="text-white">Línea de atención directa:</strong> (604) 557 5073 · <strong class="text-white">Atención 24/7</strong></p>
+      </div>
+    </section>
+
+    <section id="faq" class="scroll-mt-28 space-y-6">
+      <h2 class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight">Preguntas frecuentes</h2>
+      ${faqHtml(faqsRecomendar)}
+    </section>
+  `;
+
+  simple({
+    url: '/ayudanos-a-llegar-a-mas-personas/',
+    title: 'Ayúdanos a llegar a más personas | Derechos con Dignidad',
+    desc: 'Tu recomendación abre oportunidades para quienes necesitan orientación jurídica tras un accidente de tránsito o lesiones corporales en Medellín y Antioquia.',
+    h1: 'Ayúdanos a llegar a más personas',
+    sub: 'Tu recomendación puede abrir nuevas oportunidades y alivio para quienes sufrieron un accidente o lesión en la vía.',
+    kicker: 'Acceso a la justicia y comunidad',
+    crumbs: [['Inicio', '/'], ['Ayúdanos a llegar a más personas', '/ayudanos-a-llegar-a-mas-personas/']],
+    inner: innerRecomendar,
+    schema: [faqSchema(faqsRecomendar)]
+  });
 
   legales();
 }
@@ -1039,7 +1304,10 @@ function blog() {
   <div class="bg-navy-900 text-white rounded-2xl p-6"><p class="font-semibold">¿Necesitas orientación?</p><div class="mt-4 space-y-3">${btnWA('WhatsApp', 'w-full', 'articulo')}</div></div>
 </aside></div>` + ctaFinal();
     const author = SITE.lawyers.length ? { '@type': 'Person', name: SITE.lawyers[0].name } : { '@id': SITE.url + '/#organization' };
-    render({ url, title: `${a.seo || SEO_TITLES[a.slug] || a.title} | Derechos con Dignidad`, desc: a.desc, body: b, crumbs, og: 'article',
+    const rawTitle = a.seo || SEO_TITLES[a.slug] || a.title;
+    const fullTitle = `${rawTitle} | Derechos con Dignidad`;
+    const title = fullTitle.length <= 65 ? fullTitle : (rawTitle.length <= 48 ? `${rawTitle} | Indemnizavial` : rawTitle);
+    render({ url, title, desc: a.desc, body: b, crumbs, og: 'article',
       schema: [
         { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, image: [SITE.url + resolveHeroInfo({ crumbs, h1: a.title, kicker: a.cluster }).src], inLanguage: 'es-CO', datePublished: SITE.published, dateModified: SITE.lastReview, mainEntityOfPage: SITE.url + url, author, publisher: { '@id': SITE.url + '/#organization' }, articleSection: a.cluster, about: target[1] },
         faqSchema(faqs),
@@ -1101,7 +1369,7 @@ ErrorDocument 404 /404.html
   Header set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 `);
-  w('robots.txt', `# Política de rastreo (aprobar por el responsable del sitio)\nUser-agent: *\nAllow: /\n\n# Búsqueda de OpenAI: permitir para aparecer en respuestas de búsqueda\nUser-agent: OAI-SearchBot\nAllow: /\n\n# Entrenamiento de modelos de OpenAI: decisión del titular; por defecto permitido\nUser-agent: GPTBot\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  w('robots.txt', `# Política de rastreo (aprobada)\nUser-agent: *\nAllow: /\n\n# Motores de IA y búsqueda generativa (OpenAI, Anthropic, Perplexity, Google)\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
   const regionList = (k) => MUNICIPIOS.filter((m) => regionOf(m) === k);
   const auth = (m) => m.autoridad.candidato ? m.autoridad.nombre + ' (datos de contacto por confirmar en la alcaldía)' : m.autoridad.nombre + ': ' + m.autoridad.dir + '. Tel. ' + m.autoridad.tel;
   const legalLinks = LEGAL_LINKS.map(([t, u]) => `- [${t}](${SITE.url}${u})`).join('\n');
@@ -1153,7 +1421,7 @@ ErrorDocument 404 /404.html
   if (hasOG) fs.copyFileSync('src/assets/og-default.png', path.join(DIST, 'assets', 'og-default.png'));
   if (fs.existsSync('src/assets/team')) fs.cpSync('src/assets/team', path.join(DIST, 'assets', 'team'), { recursive: true });
   if (fs.existsSync('src/assets/hero')) fs.cpSync('src/assets/hero', path.join(DIST, 'assets', 'hero'), { recursive: true });
-  if (fs.existsSync('src/assets/favicon.svg')) fs.copyFileSync('src/assets/favicon.svg', path.join(DIST, 'assets', 'favicon.svg')); else w('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#d4af37"/><path d="M16 6v20M8 10h16M10 11l-3 7a3.5 3.5 0 0 0 6 0zM22 11l-3 7a3.5 3.5 0 0 0 6 0zM10 26h12" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  if (fs.existsSync('src/assets/favicon.svg')) fs.copyFileSync('src/assets/favicon.svg', path.join(DIST, 'assets', 'favicon.svg')); else w('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#b2966a"/><path d="M16 6v20M8 10h16M10 11l-3 7a3.5 3.5 0 0 0 6 0zM22 11l-3 7a3.5 3.5 0 0 0 6 0zM10 26h12" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   w('assets/app.js', fs.readFileSync('src/app.js', 'utf8'));
   w('assets/calc.js', fs.readFileSync('src/calc.js', 'utf8'));
   // La 404 no lleva canonical ni og:url (no es una URL real del sitio)

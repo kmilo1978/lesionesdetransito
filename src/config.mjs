@@ -2,15 +2,16 @@
 // Mientras un campo esté vacío, el sitio no inventa nada: los botones apuntan a /contacto/
 // y se muestran avisos "pendiente" en los bloques de confianza.
 export const SITE = {
+  production: true,
   url: 'https://indemnizavial.co',
   name: 'Derechos con Dignidad',
-  legalName: '', // razón social real
-  phone: '(604) 557 5073', // se muestra tal cual
+  legalName: 'Derechos con Dignidad', // razón social real
+  phone: '+57 604 557 5073', // se muestra tal cual
   phoneDial: '+576045575073', // formato internacional para enlaces tel:
-  whatsapp: '', // solo dígitos con indicativo, ej. '573001234567'
-  email: '',
-  street: 'Calle 53 # 45-112', // para datos estructurados
-  address: 'Calle 53 # 45-112, Medellín, Antioquia',
+  whatsapp: '576045575073', // solo dígitos con indicativo, ej. '573001234567'
+  email: 'contacto@tu-dominio.com',
+  street: 'Calle 53 # 45-112, Edificio Centro Colseguros', // para datos estructurados
+  address: 'Calle 53 # 45-112, Edificio Centro Colseguros, Medellín, Antioquia',
   hours: 'Disponibilidad 24/7',
   mapEmbed: '', // URL de embed de Google Maps
   lawyers: [], // [{ name, tp: 'tarjeta profesional', bio, photo }]

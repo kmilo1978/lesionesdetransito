@@ -25,7 +25,7 @@
     // Cerrar con Escape y devolver el foco al botón
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setMenu(false); btn.focus(); } });
     // Si la pantalla pasa a escritorio, cerrar
-    var mq = window.matchMedia('(min-width: 1280px)');
+    var mq = window.matchMedia('(min-width: 1024px)');
     var onMq = function () { if (mq.matches) setMenu(false); };
     if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
     // Volver con el botón "atrás" (bfcache) con el menú cerrado

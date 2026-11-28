@@ -12,7 +12,6 @@
    "¿En qué podemos ayudarte?",
    "¿Qué recibes?",
    "Cómo gestionamos tu caso",
-   "Experiencias de clientes",
    "Costos explicados desde el inicio",
    "Quién te atiende",
    "Qué debes saber después de un accidente de tránsito",
@@ -902,6 +901,24 @@
   ]
  },
  {
+  "url": "/ayudanos-a-llegar-a-mas-personas/",
+  "title": "Ayúdanos a llegar a más personas | Derechos con Dignidad",
+  "desc": "Tu recomendación abre oportunidades para quienes necesitan orientación jurídica tras un accidente de tránsito o lesiones corporales en Medellín y Antioquia.",
+  "noindex": false,
+  "h1": "Ayúdanos a llegar a más personas",
+  "h2": [
+   "El acceso a la justicia comienza con la información",
+   "¿Cómo puedes participar y apoyar a personas lesionadas?",
+   "Alianzas y colaboración institucional",
+   "Preguntas frecuentes",
+   "¿Tuviste un accidente de tránsito?"
+  ],
+  "crumbs": [
+   "Inicio",
+   "Ayúdanos a llegar a más personas"
+  ]
+ },
+ {
   "url": "/politica-de-privacidad/",
   "title": "Política de privacidad y protección de datos | Derechos con Dignidad",
   "desc": "Cómo Derechos con Dignidad recoge, usa y protege tus datos personales según la Ley 1581 de 2012, y cómo ejercer tus derechos como titular.",
@@ -1001,7 +1018,7 @@
  },
  {
   "url": "/blog/que-hacer-despues-accidente-transito/",
-  "title": "Qué hacer después de un accidente de tránsito",
+  "title": "Qué hacer después de un accidente de tránsito | Indemnizavial",
   "desc": "Pasos en las primeras horas y los primeros días tras un accidente: atención médica, pruebas, informe de la autoridad, SOAT y qué evitar.",
   "noindex": false,
   "h1": "Qué hacer después de un accidente de tránsito en Medellín: guía paso a paso",
@@ -1024,7 +1041,7 @@
  },
  {
   "url": "/blog/firmar-acuerdo-aseguradora/",
-  "title": "¿Debo firmar el acuerdo de la aseguradora? | Derechos con Dignidad",
+  "title": "¿Debo firmar el acuerdo de la aseguradora? | Indemnizavial",
   "desc": "Qué implica firmar un acuerdo, recibo de pago o finiquito con una aseguradora tras un accidente y qué revisar antes de decidir.",
   "noindex": false,
   "h1": "¿Debo firmar lo que me ofrece la aseguradora después de un accidente?",
@@ -1093,7 +1110,7 @@
  },
  {
   "url": "/blog/soat-cuanto-cubre/",
-  "title": "Cuánto cubre el SOAT y qué pasa cuando se agota",
+  "title": "Cuánto cubre el SOAT y qué pasa cuando se agota | Indemnizavial",
   "desc": "Qué amparos tiene el SOAT, cómo se reclaman y qué alternativas existen cuando el tope se agota o el vehículo no tenía seguro.",
   "noindex": false,
   "h1": "Cuánto cubre el SOAT y qué pasa cuando se agota",
@@ -1116,7 +1133,7 @@
  },
  {
   "url": "/blog/diferencia-soat-demanda-civil/",
-  "title": "SOAT vs. demanda civil: qué recupera cada vía",
+  "title": "SOAT vs. demanda civil: qué recupera cada vía | Indemnizavial",
   "desc": "Comparación clara entre el SOAT y la reclamación civil por accidente de tránsito: qué cubre cada una, contra quién va y cómo se complementan.",
   "noindex": false,
   "h1": "SOAT vs. demanda civil: qué recupera cada vía",
@@ -1138,7 +1155,7 @@
  },
  {
   "url": "/blog/como-se-calcula-indemnizacion/",
-  "title": "Cómo se calcula una indemnización por accidente",
+  "title": "Cómo se calcula una indemnización por accidente | Indemnizavial",
   "desc": "Qué variables se analizan para valorar una indemnización (daño emergente, lucro cesante, perjuicios morales) y por qué no hay montos garantizados.",
   "noindex": false,
   "h1": "Cómo se calcula una indemnización por accidente de tránsito: variables y límites",
@@ -1183,7 +1200,7 @@
  },
  {
   "url": "/blog/medicina-legal-cita-accidente/",
-  "title": "Cita en Medicina Legal tras un accidente: guía",
+  "title": "Cita en Medicina Legal tras un accidente: guía | Indemnizavial",
   "desc": "Qué evalúa Medicina Legal tras un accidente de tránsito, qué documentos llevar a la cita, cómo responder y qué hacer después con el dictamen.",
   "noindex": false,
   "h1": "Cómo prepararte para la cita de Medicina Legal tras un accidente",
@@ -1210,7 +1227,7 @@
  },
  {
   "url": "/blog/parrillero-ciclista-peaton-quien-responde/",
-  "title": "Parrillero, ciclista y peatón: quién responde",
+  "title": "Parrillero, ciclista y peatón: quién responde | Indemnizavial",
   "desc": "Cómo se analiza la responsabilidad cuando la víctima es un parrillero, un ciclista o un peatón, y qué coberturas aplican.",
   "noindex": false,
   "h1": "Parrillero, ciclista y peatón: quién responde por mis lesiones",
@@ -1232,7 +1249,7 @@
  },
  {
   "url": "/blog/etapas-duracion-proceso/",
-  "title": "Etapas de un proceso por accidente de tránsito",
+  "title": "Etapas de un proceso por accidente de tránsito | Indemnizavial",
   "desc": "Recorrido general de una reclamación: documentación, negociación, conciliación, demanda y fallo, sin promesas de tiempos.",
   "noindex": false,
   "h1": "Etapas de un proceso por accidente de tránsito: del reclamo a la sentencia",
@@ -1258,7 +1275,7 @@
  },
  {
   "url": "/blog/aseguradora-objeta-como-responder/",
-  "title": "La aseguradora objetó mi siniestro: qué hacer",
+  "title": "La aseguradora objetó mi siniestro: qué hacer | Indemnizavial",
   "desc": "Qué es una objeción, cómo analizar sus motivos y qué vías existen: derecho de petición, queja ante la Superfinanciera y reclamación judicial.",
   "noindex": false,
   "h1": "La aseguradora objetó mi siniestro: cómo responder y qué opciones tienes",
@@ -1284,7 +1301,7 @@
  },
  {
   "url": "/blog/accidente-transito-colombia-que-hacer-a-quien-reclamar/",
-  "title": "Accidente de tránsito en Colombia: guía completa",
+  "title": "Accidente de tránsito en Colombia: guía completa | Indemnizavial",
   "desc": "Guía completa para víctimas: qué hacer, qué cubre el SOAT, a quién reclamar los demás perjuicios y qué variables influyen en una indemnización.",
   "noindex": false,
   "h1": "Accidente de tránsito en Colombia: qué hacer, a quién reclamar y qué se puede indemnizar",
@@ -1431,7 +1448,7 @@
  },
  {
   "url": "/blog/junta-calificacion-guia/",
-  "title": "Junta de Calificación: qué es y cómo apelar | Derechos con Dignidad",
+  "title": "Junta de Calificación: qué es y cómo apelar | Indemnizavial",
   "desc": "Qué hace la Junta de Calificación de Invalidez, qué mide la pérdida de capacidad laboral y cómo se pueden controvertir los dictámenes.",
   "noindex": false,
   "h1": "Junta de Calificación de Invalidez: qué es y cómo controvertir un dictamen",
@@ -1501,7 +1518,7 @@
  },
  {
   "url": "/blog/indemnizacion-fractura-segun-hueso/",
-  "title": "Indemnización por fractura: qué la determina | Derechos con Dignidad",
+  "title": "Indemnización por fractura: qué la determina | Indemnizavial",
   "desc": "No existe una tabla de precios por hueso. Estas son las variables que influyen en la indemnización por una fractura de fémur, tibia, clavícula o pelvis.",
   "noindex": false,
   "h1": "Cuánto pagan por una fractura: por qué depende del hueso, las secuelas y las pruebas",

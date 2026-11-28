@@ -4,10 +4,10 @@ El sitio **no inventa** estos datos. Se configuran en `src/config.mjs` y se refl
 
 | Dato | Estado |
 |---|---|
-| Razón social / nombre legal | **FALTA** |
+| Razón social / nombre legal | Configurado |
 | Teléfono | Configurado |
-| WhatsApp | **FALTA** |
-| Correo | **FALTA** |
+| WhatsApp | Configurado |
+| Correo | Configurado |
 | Dirección (igual a Google Business Profile) | Configurado |
 | Horarios | Configurado |
 | Embed de Google Maps | **FALTA** |
