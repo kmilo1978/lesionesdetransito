@@ -944,33 +944,33 @@ ${SITE.testimonials.length ? `<section class="py-16 bg-slate-50" id="casos">
   </div>
 </section>
 
-<section class="py-20 bg-slate-50">
-  <div class="max-w-3xl mx-auto px-6">
-    <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight text-center">Preguntas frecuentes</h2>
-    <div class="mt-8">${faqHtml(HOME_FAQ)}</div>
-    <p class="mt-6 text-center"><a href="/preguntas-frecuentes/" class="font-semibold text-navy-900 hover:text-gold-700">Ver todas las preguntas</a></p>
-  </div>
-</section>
-
-<section class="py-20 bg-white" id="cobertura">
+<section class="py-20 bg-slate-50" id="cobertura">
   <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
     <div><p class="text-gold-700 text-xs font-semibold uppercase tracking-[0.2em]">Cobertura</p><h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight mt-2">Medellín, el Valle de Aburrá y el Oriente</h2>
       <p class="mt-4 leading-relaxed">Orientamos a víctimas de accidentes en Medellín, en los municipios del área metropolitana y en el Oriente antioqueño. El SOAT es nacional; lo que cambia es la autoridad de tránsito y la administración de la vía.</p>
-      ${Object.entries(REGIONES).map(([k, R]) => `<p class="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">${R.label}</p><div class="mt-2 flex flex-wrap gap-2">${MUNICIPIOS.filter((m) => regionOf(m) === k).map((m) => `<a href="${muniUrl(m)}" class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 hover:border-gold-500 rounded-full px-4 py-2 text-sm text-navy-900">${esc(m.name)}</a>`).join('')}</div>`).join('')}
+      ${Object.entries(REGIONES).map(([k, R]) => `<p class="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">${R.label}</p><div class="mt-2 flex flex-wrap gap-2">${MUNICIPIOS.filter((m) => regionOf(m) === k).map((m) => `<a href="${muniUrl(m)}" class="inline-flex items-center gap-1 bg-white border border-slate-200 hover:border-gold-500 rounded-full px-4 py-2 text-sm text-navy-900">${esc(m.name)}</a>`).join('')}</div>`).join('')}
       <p class="mt-5"><a href="/area-metropolitana/" class="font-semibold text-navy-900 hover:text-gold-700 inline-flex items-center gap-2">Ver toda la cobertura ${ic('arrow')}</a></p></div>
     <div class="bg-navy-900 text-white rounded-2xl p-8"><span class="text-gold-500">${ic('calc', 'w-8 h-8')}</span><h2 class="mt-4 text-2xl font-semibold tracking-tight">Calculadora orientativa de indemnización</h2><p class="mt-3 text-slate-300 leading-relaxed">Estima el impacto económico de tu incapacidad médica, lucro cesante y secuelas permanentes según tus ingresos demostrables y la normativa colombiana.</p><a href="/calculadora-indemnizacion/" class="mt-6 inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-semibold px-6 py-3 rounded-lg">Usar la calculadora ${ic('arrow')}</a></div>
   </div>
 </section>
 
-<section class="py-20 bg-slate-50" id="contacto-home">
+<section class="py-20 bg-white" id="contacto-home">
   <div class="max-w-5xl mx-auto px-6 text-center">
     <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight">Contacto</h2>
     <div class="mt-8 grid sm:grid-cols-3 gap-6 text-left">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('chat', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">WhatsApp</p><p class="text-sm mt-1">${hasWA ? esc(SITE.whatsapp) : 'Número por confirmar'}</p></div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('phone', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Teléfono</p><p class="text-sm mt-1">${hasPhone ? esc(SITE.phone) : 'Número por confirmar'}</p></div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('pin', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Ubicación</p><p class="text-sm mt-1">${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia (dirección por confirmar)'}</p></div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('chat', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">WhatsApp</p><p class="text-sm mt-1">${hasWA ? esc(SITE.whatsapp) : 'Número por confirmar'}</p></div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('phone', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Teléfono</p><p class="text-sm mt-1">${hasPhone ? esc(SITE.phone) : 'Número por confirmar'}</p></div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6"><span class="text-gold-700">${ic('pin', 'w-6 h-6')}</span><p class="mt-3 font-semibold text-navy-900">Ubicación</p><p class="text-sm mt-1">${SITE.address ? esc(SITE.address) : 'Medellín, Antioquia (dirección por confirmar)'}</p></div>
     </div>
     <p class="mt-6"><a href="/contacto/" class="font-semibold text-navy-900 hover:text-gold-700">Ir a la página de contacto</a></p>
+  </div>
+</section>
+
+<section class="py-20 bg-slate-50" id="faq-home">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-semibold text-navy-900 tracking-tight text-center">Preguntas frecuentes</h2>
+    <div class="mt-8">${faqHtml(HOME_FAQ)}</div>
+    <p class="mt-6 text-center"><a href="/preguntas-frecuentes/" class="font-semibold text-navy-900 hover:text-gold-700">Ver todas las preguntas</a></p>
   </div>
 </section>`;
   render({
@@ -1025,7 +1025,7 @@ function servicePage(slug) {
   TIPSET.clear();
   const allFaqs = faqsFor([...s.faqs, ...x.faqs], POOLS_BY_HUB[s.hub] || ['primeros'], slug);
   const sec = (id, title, inner) => `<section id="${id}" class="scroll-mt-28" aria-labelledby="h-${id}"><h2 id="h-${id}" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">${esc(title)}</h2>${inner}</section>`;
-  const toc = [['respuesta', 'Respuesta rápida'], ['entender', 'Entender el problema'], ['perjuicios', 'Perjuicios'], ['seguros', 'SOAT y seguros'], ['escenarios', 'Según tu escenario'], ['proceso', 'Cómo gestionamos el caso'], ['errores', 'Errores comunes'], ['urgente', 'Cuándo consultar ya'], ['glosario', 'Definiciones clave'], ['honorarios', 'Honorarios'], ['faq', 'Preguntas frecuentes'], ['fuentes', 'Fuentes']];
+  const toc = [['respuesta', 'Respuesta rápida'], ['entender', 'Entender el problema'], ['perjuicios', 'Perjuicios'], ['seguros', 'SOAT y seguros'], ['escenarios', 'Según tu escenario'], ['proceso', 'Cómo gestionamos el caso'], ['errores', 'Errores comunes'], ['urgente', 'Cuándo consultar ya'], ['glosario', 'Definiciones clave'], ['honorarios', 'Honorarios'], ['confianza', 'Quién revisa tu caso'], ['fuentes', 'Fuentes'], ['faq', 'Preguntas frecuentes']];
   const body = pageHero({ crumbs, h1: s.title, sub: s.sub }) + `
 <div class="max-w-7xl mx-auto px-6 py-14 grid lg:grid-cols-[1fr_320px] gap-12">
   <article class="space-y-14 min-w-0">
@@ -1041,8 +1041,8 @@ function servicePage(slug) {
     ${sec('glosario', 'Definiciones clave', glossHtml(x.glos))}
     ${sec('honorarios', 'Honorarios y cuota litis', `<p class="leading-relaxed">Las condiciones de los honorarios, incluidos el valor o porcentaje, el momento de cobro y los gastos del proceso, deben constar por escrito antes de iniciar. <a class="text-navy-900 underline font-medium" href="/honorarios-cuota-litis/">Conoce cómo funciona la cuota litis</a>.</p>`)}
     ${sec('confianza', 'Quién revisa tu caso', trustBlock('Perfil del abogado responsable'))}
-    ${sec('faq', 'Preguntas frecuentes', faqHtml(allFaqs))}
     ${sec('fuentes', 'Fuentes y normas de referencia', sourcesHtml(x.fuentes))}
+    ${sec('faq', 'Preguntas frecuentes', faqHtml(allFaqs))}
   </article>
   <aside class="space-y-6 lg:sticky lg:top-28 self-start">
     <div class="bg-navy-900 text-white rounded-2xl p-6"><p class="font-semibold text-lg">¿Quieres que revisemos tu caso?</p><p class="text-sm text-slate-400 mt-2">Primera orientación por WhatsApp o llamada.</p><div class="mt-5 space-y-3">${btnWA('WhatsApp', 'w-full', 'aside')}${btnCall(undefined, 'w-full', 'aside')}</div></div>
@@ -1231,8 +1231,8 @@ function legalPage({ url, title, desc, h1, sub, sections, note, faq }) {
   <p class="text-sm text-slate-500">Última actualización: <time datetime="${SITE.lastReview}">${longDate(SITE.lastReview)}</time> · Versión 1.0 · Pendiente de revisión jurídica</p>
   <nav aria-label="Contenido de la página" class="bg-white border border-slate-200 rounded-xl p-5"><p class="text-xs font-semibold uppercase tracking-wider text-gold-700 mb-3">En esta página</p><ol class="grid sm:grid-cols-2 gap-x-6 gap-y-2 list-decimal pl-5 text-sm marker:text-gold-700">${ids.map(([id, t]) => `<li><a class="text-navy-900 hover:text-gold-700 underline-offset-2 hover:underline" href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
   ${sections.map(([t, bl], i) => `<section id="l${i + 1}" class="scroll-mt-28" aria-labelledby="h-l${i + 1}"><h2 id="h-l${i + 1}" class="text-xl md:text-2xl font-semibold text-navy-900 tracking-tight mb-4"><span class="text-gold-700 mr-2">${i + 1}.</span>${esc(t)}</h2>${renderBlocks(bl)}</section>`).join('')}
-  ${faq ? `<section aria-labelledby="h-lfaq"><h2 id="h-lfaq" class="text-xl md:text-2xl font-semibold text-navy-900 tracking-tight mb-4">Preguntas frecuentes</h2>${faqHtml(faq)}</section>` : ''}
-  <aside class="bg-navy-900 text-slate-300 rounded-2xl p-6"><p class="text-white font-semibold">Otros documentos legales</p><ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm">${LEGAL_LINKS.filter((l) => l[1] !== url).map(([t, u]) => `<li><a class="hover:text-gold-500 underline-offset-2 hover:underline" href="${u}">${esc(t)}</a></li>`).join('')}</ul><p class="mt-4 text-sm">¿Dudas sobre tus datos? <a class="text-gold-500 underline" href="/contacto/">Contáctanos</a>.</p></aside>`;
+  <aside class="bg-navy-900 text-slate-300 rounded-2xl p-6"><p class="text-white font-semibold">Otros documentos legales</p><ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm">${LEGAL_LINKS.filter((l) => l[1] !== url).map(([t, u]) => `<li><a class="hover:text-gold-500 underline-offset-2 hover:underline" href="${u}">${esc(t)}</a></li>`).join('')}</ul><p class="mt-4 text-sm">¿Dudas sobre tus datos? <a class="text-gold-500 underline" href="/contacto/">Contáctanos</a>.</p></aside>
+  ${faq ? `<section aria-labelledby="h-lfaq" class="pt-6"><h2 id="h-lfaq" class="text-xl md:text-2xl font-semibold text-navy-900 tracking-tight mb-4">Preguntas frecuentes</h2>${faqHtml(faq)}</section>` : ''}`;
   simple({ url, title, desc, h1, sub, kicker: 'Información legal', crumbs, cta: false, inner, schema: faq ? [faqSchema(faq)] : [] });
 }
 function legales() {
@@ -1244,17 +1244,17 @@ function legales() {
   legalPage({ url: '/tratamiento-de-datos/', title: 'Autorización de tratamiento de datos personales | Derechos con Dignidad',
     desc: 'Texto de la autorización para el tratamiento de datos personales y datos sensibles de salud de quienes consultan a Derechos con Dignidad.',
     h1: 'Autorización de tratamiento de datos personales', sub: 'Lo que aceptas al marcar la casilla de autorización en nuestros formularios.',
-    sections: AUTORIZACION,
+    sections: AUTORIZACION, faq: LEGAL_FAQ.tratamiento,
     note: 'razón social, NIT y correo del responsable; definir cómo se guarda la prueba de la autorización (registro del formulario o grabación). Texto a aprobar por el abogado responsable.' });
   legalPage({ url: '/terminos-de-uso/', title: 'Términos de uso del sitio | Derechos con Dignidad',
     desc: 'Condiciones de uso del sitio de Derechos con Dignidad: carácter informativo, relación abogado-cliente, calculadora, propiedad intelectual y ley aplicable.',
     h1: 'Términos de uso', sub: 'Condiciones para usar este sitio y alcance de la información que publicamos.',
-    sections: TERMINOS,
+    sections: TERMINOS, faq: LEGAL_FAQ.terminos,
     note: 'razón social y titularidad de la marca y el logotipo. Texto a aprobar por el abogado responsable.' });
   legalPage({ url: '/politica-de-cookies/', title: 'Política de cookies | Derechos con Dignidad',
     desc: 'Qué cookies y almacenamiento local usa el sitio de Derechos con Dignidad, para qué sirven y cómo puedes bloquearlos o borrarlos.',
     h1: 'Política de cookies', sub: 'Qué guarda este sitio en tu navegador y cómo controlarlo.',
-    sections: COOKIES,
+    sections: COOKIES, faq: LEGAL_FAQ.cookies,
     note: 'actualizar la tabla si se activan Google Analytics, mapas, videos u otras herramientas de terceros.' });
 }
 
@@ -1294,13 +1294,13 @@ function blog() {
   ${datesLine()}
   ${a.sections.map(([t, bl], i) => `<section id="s${i + 1}" class="scroll-mt-28" aria-labelledby="h-s${i + 1}"><h2 id="h-s${i + 1}" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">${esc(t)}</h2>${renderBlocks(bl)}</section>`).join('')}
   <section id="glosario" class="scroll-mt-28" aria-labelledby="h-glosario"><h2 id="h-glosario" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Definiciones clave</h2>${glossHtml(a.glos)}</section>
-  <section id="faq" class="scroll-mt-28" aria-labelledby="h-faq"><h2 id="h-faq" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Preguntas frecuentes</h2>${faqHtml(faqs)}</section>
   <section id="fuentes" class="scroll-mt-28" aria-labelledby="h-fuentes"><h2 id="h-fuentes" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Fuentes y normas de referencia</h2>${sourcesHtml(a.fuentes)}</section>
   <section class="bg-white border border-slate-200 rounded-2xl p-6"><p class="font-semibold text-navy-900">Para profundizar</p><ul class="mt-2 space-y-1 text-sm"><li><a class="underline text-navy-900 font-medium" href="${target[0]}">${esc(target[1])}</a></li>${a.slug === 'aseguradora-objeta-como-responder' ? '<li><a class="underline text-navy-900 font-medium" href="/recursos/modelo-derecho-de-peticion/">Modelo de derecho de petición</a></li>' : ''}${(a.related || []).filter((r) => SERVICES[r] && svcUrl(r) !== target[0]).map((r) => `<li><a class="underline text-navy-900 font-medium" href="${svcUrl(r)}">${esc(SERVICES[r].short)}</a></li>`).join('')}</ul></section>
+  <section id="faq" class="scroll-mt-28" aria-labelledby="h-faq"><h2 id="h-faq" class="text-2xl md:text-3xl font-semibold text-navy-900 tracking-tight mb-5">Preguntas frecuentes</h2>${faqHtml(faqs)}</section>
   <p class="text-xs text-slate-500">Contenido informativo, no constituye asesoría jurídica ni garantiza resultados.</p>
 </article>
 <aside class="space-y-6 lg:sticky lg:top-28 self-start">
-  <nav data-toc aria-label="En este artículo" class="bg-white border border-slate-200 rounded-2xl p-6 text-sm"><p class="font-semibold text-navy-900">En este artículo</p><ul class="mt-3 space-y-2">${[...secs, ['glosario', 'Definiciones clave'], ['faq', 'Preguntas frecuentes'], ['fuentes', 'Fuentes']].map(([i, t]) => `<li><a class="hover:text-gold-700" href="#${i}">${esc(t)}</a></li>`).join('')}</ul></nav>
+  <nav data-toc aria-label="En este artículo" class="bg-white border border-slate-200 rounded-2xl p-6 text-sm"><p class="font-semibold text-navy-900">En este artículo</p><ul class="mt-3 space-y-2">${[...secs, ['glosario', 'Definiciones clave'], ['fuentes', 'Fuentes'], ['faq', 'Preguntas frecuentes']].map(([i, t]) => `<li><a class="hover:text-gold-700" href="#${i}">${esc(t)}</a></li>`).join('')}</ul></nav>
   <div class="bg-navy-900 text-white rounded-2xl p-6"><p class="font-semibold">¿Necesitas orientación?</p><div class="mt-4 space-y-3">${btnWA('WhatsApp', 'w-full', 'articulo')}</div></div>
 </aside></div>` + ctaFinal();
     const author = SITE.lawyers.length ? { '@type': 'Person', name: SITE.lawyers[0].name } : { '@id': SITE.url + '/#organization' };
@@ -1655,7 +1655,13 @@ function landings() {
         <label class="flex gap-3 items-start text-xs text-slate-500"><input type="checkbox" name="consent" required class="mt-0.5 w-4 h-4"><span>Autorizo el tratamiento de mis datos según la <a class="underline" href="/tratamiento-de-datos/">autorización de tratamiento de datos</a>.</span></label>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3.5 rounded-lg">Enviar consulta ${ic('arrow')}</button>
         <p id="formMsg" class="text-sm hidden" role="status"></p></form></div>
-  </div></section>`;
+  </div></section>
+  <section class="py-14 bg-slate-50" aria-labelledby="h-lp-faq">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 id="h-lp-faq" class="text-2xl font-semibold text-navy-900 tracking-tight text-center mb-6">Preguntas frecuentes</h2>
+      ${faqHtml(faqsFor(s.faqs, POOLS_BY_HUB[s.hub] || ['primeros'], l.slug, 4))}
+    </div>
+  </section>`;
     render({ url: `/lp/${l.slug}/`, title: `${l.h1} | ${SITE.name}`, desc: l.sub, body, noindex: true, minimal: true, canonicalUrl: svcUrl(l.service) });
   }
 }

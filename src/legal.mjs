@@ -179,4 +179,19 @@ export const LEGAL_FAQ = {
     ['¿Cómo pido que borren mis datos?', 'Envía un reclamo por los canales indicados. Lo responderemos en máximo 15 días hábiles, salvo que exista un deber legal de conservar la información.'],
     ['¿Ante quién me quejo si no me responden?', 'Ante la Superintendencia de Industria y Comercio, después de haber presentado tu consulta o reclamo ante nosotros.'],
   ],
+  tratamiento: [
+    ['¿Por qué se solicita mi autorización de datos personales?', 'Para poder evaluar la viabilidad de tu caso, comunicarnos contigo sobre tu consulta y, si decides contratarnos, gestionar los trámites jurídicos y reclamaciones ante aseguradoras o autoridades.'],
+    ['¿Qué ocurre si no autorizo el tratamiento de mis datos?', 'No podremos comunicarnos contigo ni revisar documentos de tu caso. Sin embargo, puedes navegar libremente por todos los contenidos y guías públicas del sitio web.'],
+    ['¿Cómo puedo revocar mi autorización o solicitar la supresión de mis datos?', 'Puedes escribirnos en cualquier momento a nuestro correo o líneas de contacto indicando tu solicitud de revocatoria o supresión, la cual atenderemos dentro de los plazos fijados por la Ley 1581 de 2012.'],
+  ],
+  terminos: [
+    ['¿La información publicada en este sitio web constituye una asesoría legal formal?', 'No. Los contenidos, guías y herramientas de este sitio son puramente informativos y pedagógicos. La asesoría jurídica formal solo se inicia tras un contrato escrito de servicios profesionales.'],
+    ['¿El uso de la calculadora de indemnización garantiza algún resultado económico?', 'No. La calculadora es orientativa con fines académicos y pedagógicos. Ningún cálculo automático representa una promesa, oferta vinculante ni garantía de indemnización.'],
+    ['¿Cómo se formaliza la relación entre cliente y abogado en la firma?', 'Siempre por escrito mediante un contrato formal de mandato o prestación de servicios, donde se definen con total claridad los honorarios, la cuota litis y el alcance del encargo.'],
+  ],
+  cookies: [
+    ['¿Qué tipos de cookies y almacenamiento utiliza este sitio web?', 'Utilizamos cookies técnicas y de funcionalidad necesarias para recordar preferencias de navegación y medir métricas de uso anonimizadas que nos ayudan a mejorar la experiencia del usuario.'],
+    ['¿Cómo puedo eliminar o bloquear las cookies en mi navegador?', 'Puedes configurar tu navegador (Chrome, Edge, Safari, Firefox) para rechazar o eliminar cookies en el menú de Privacidad y Seguridad. El sitio seguirá funcionando con normalidad.'],
+    ['¿Este sitio web vende mis datos o utiliza cookies de terceros para publicidad invasiva?', 'No. No comercializamos datos de nuestros usuarios ni empleamos rastreadores con propósitos de reventa de información personal a terceros.'],
+  ],
 };
